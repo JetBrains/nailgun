@@ -1,45 +1,18 @@
 # Contributing to Nailgun
 
-We encourage the reporting of issues and bugs, along with pull requests to help make Nailgun codebase better. The following are some information and guidelines to help you contribute to Nailgun.
+Open issues and pull requests in the [JetBrains Nailgun repository](https://github.com/JetBrains/nailgun).
 
-## Tour of the Codebase
+## Repository layout
 
-This is a high-level overview of how the Nailgun repository is organized.
+- [`nailgun-server/`](nailgun-server/) contains the Java server in `src/main` and its JUnit tests in `src/test`.
+- [`nailgun-client/`](nailgun-client/) contains the C and Python clients.
+- [`nailgun-examples/`](nailgun-examples/) contains sample Nail implementations from upstream.
 
-### `nailgun-server/`
+## Development workflow
 
-That is where server side code lives, written in Java. It contains both core code under `src/main` and test code under `src/tests`.
+Follow the [build instructions](README.md#build-and-test) to set up JDK 17 and sbt.
+Run `sbt test` before submitting changes. GitHub Actions runs the same JUnit
+suite on JDK 17 for pull requests targeting `main`. [Build workflow](.github/workflows/build.yml)
 
-### `nailgun-client/`
-
-Client part of Nailgun, both C and Python versions in appropriate folders.
-
-### `nailgun-examples/`
-
-Some simple implementations of a Nail, helpful to understand how to write server-side code. One can also execute one of those nails for debugging or integration testing.
-
-### `scripts/`
-
-Automation scripts, mostly for continuous integration (i.e. Travis CI).
-
-### `tools/`
-
-Third-party dependencies used in tooling, like linter or code formatter.
-
-## Development Workflow
-
-### Building Nailgun
-
-As simple as running `mvn clean package`.
-
-### Running Tests
-
-Unit tests and integration tests are JUnit and they are run by Maven when you say 'mvn package'. To run E2E test, just execute `./scripts/travis_ci.sh`. It will also run `mvn package` first with all unit tests.
-
-### Using the IntelliJ IDE
-
-Just open project from Nailgun's root folder
-
-### Code Style
-
-Code is autoformatted with Maven plugin and Google code style is used. Be ready to have some changed files after building the project with Maven, so you may have to amend the change to git.
+In IntelliJ IDEA, open the repository root as an sbt project. Follow the
+surrounding code style when editing Java sources.

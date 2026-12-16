@@ -19,30 +19,34 @@ the unused heartbeat mechanism. [2022 fork changes](https://github.com/JetBrains
 
 ---
 
-Build and Installation
-----------------------
+Build and test
+--------------
 
-Nailgun is a client, protocol, and server for running Java programs from
-the command line without incurring the JVM startup overhead.
+### Java server
 
-Programs run in the server (which is implemented in Java), and are 
-triggered by the client (written in C), which handles all I/O.
+Use JDK 17 and sbt. Run both commands from the repository root.
 
-The server and examples are built using maven.  From the project directory,
-"mvn clean install" will do it.
+```sh
+sbt test
+sbt package
+```
 
-The client is built using make.  From the project directory, 
-"make && sudo make install" will do it.  To create the windows client
-you will additionally need to "make ng.exe".
+The server JAR is written to `nailgun-server/target/` and targets Java 8.
+See [Contributing](CONTRIBUTING.md) for the development workflow.
 
-This repository contains implementations of a nailgun client in Python and in C.
+### Clients
+
+Run `make` to build the C client at `nailgun-client/target/ng`. Run
+`sudo make install` to install it in `/usr/local/bin`. To cross-compile the
+Windows client, run `make ng.exe` with the MinGW compiler configured in the
+[Makefile](Makefile).
+
+The repository also contains a [Python client](nailgun-client/py/).
 
 For additional client implementations in other languages, see:
 
 - [snailgun](https://github.com/jvican/snailgun), a client implementation written in Scala that compiles to native.
 - [railgun](https://github.com/timuralp/railgun), a client implementation written in Ruby.
-
-For more information, see [the nailgun website](https://github.com/facebook/nailgun).
 
 License
 -------
