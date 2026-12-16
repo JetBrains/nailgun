@@ -14,8 +14,9 @@ sbt 'project nailgunServer' package packageSrc packageDoc makePom
 
 Check the generated POM for the expected group and artifact IDs. The binary,
 sources, and Javadoc JARs are in `nailgun-server/target/`. Verify that each JAR
-contains the root `LICENSE.txt` at `META-INF/LICENSE.txt` and that the server
-classes target Java 8 (class file major version 52).
+contains `META-INF/LICENSE.txt` and `META-INF/THIRD-PARTY-NOTICES.txt` matching
+the files at the repository root. Verify that the server classes target Java 8
+(class file major version 52).
 
 ## Publish through TeamCity
 

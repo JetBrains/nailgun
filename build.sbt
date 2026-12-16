@@ -21,6 +21,14 @@ ThisBuild / scmInfo := Some(
   )
 )
 
+lazy val licenseMappings = Def.setting {
+  val repositoryRoot = (LocalRootProject / baseDirectory).value
+  Seq(
+    (repositoryRoot / "LICENSE.txt") -> "META-INF/LICENSE.txt",
+    (repositoryRoot / "THIRD-PARTY-NOTICES.txt") -> "META-INF/THIRD-PARTY-NOTICES.txt"
+  )
+}
+
 lazy val nailgun = project.in(file("."))
   .settings(publish / skip := true)
   .aggregate(nailgunServer)
@@ -30,13 +38,10 @@ lazy val nailgunServer = project.in(file("nailgun-server"))
     name := "nailgun-server",
     description := "The Nailgun server used by the IntelliJ Scala Plugin's Compile Server " +
       "to handle requests in a long-lived JVM. JetBrains maintains this fork of Marty Lamb's Nailgun.",
-    // Each JAR can be downloaded on its own, so include the license required by Apache 2.0 §4(a).
-    Compile / packageBin / mappings +=
-      ((LocalRootProject / baseDirectory).value / "LICENSE.txt") -> "META-INF/LICENSE.txt",
-    Compile / packageSrc / mappings +=
-      ((LocalRootProject / baseDirectory).value / "LICENSE.txt") -> "META-INF/LICENSE.txt",
-    Compile / packageDoc / mappings +=
-      ((LocalRootProject / baseDirectory).value / "LICENSE.txt") -> "META-INF/LICENSE.txt",
+    // Each JAR can be downloaded on its own, so include the project license and the Ant notice.
+    Compile / packageBin / mappings ++= licenseMappings.value,
+    Compile / packageSrc / mappings ++= licenseMappings.value,
+    Compile / packageDoc / mappings ++= licenseMappings.value,
     javacOptions ++= Seq("--release", "8"),
     libraryDependencies ++= Seq(
       "net.java.dev.jna" % "jna" % "5.12.1" % Provided,

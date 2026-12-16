@@ -51,4 +51,4 @@ For additional client implementations in other languages, see:
 
 License
 -------
-Apache License 2.0
+Apache License 2.0. See the [third-party notices](THIRD-PARTY-NOTICES.txt) for the Ant-derived code.
