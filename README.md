@@ -52,8 +52,3 @@ For additional client implementations in other languages, see:
 License
 -------
 Apache License 2.0
-
-Legal
------
-- [Privacy](https://opensource.facebook.com/legal/privacy)
-- [Terms](https://opensource.facebook.com/legal/terms)
