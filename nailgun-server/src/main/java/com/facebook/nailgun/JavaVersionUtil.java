@@ -1,25 +1,28 @@
 package com.facebook.nailgun;
 
+import java.util.function.Function;
+
 final class JavaVersionUtil {
+    private static final String JAVA_SPECIFICATION_VERSION_PROPERTY = "java.specification.version";
+
     private JavaVersionUtil() {
     }
 
+    /**
+     * Returns the JVM feature version used for the server's security manager check.
+     * Java 8 reports {@code 1.8} in {@code java.specification.version}. Later JDKs report the
+     * feature number directly, independent of patch versions and early-access suffixes.
+     */
     static int featureVersion() {
-        return parseFeatureVersion(System.getProperty("java.version"));
+        return featureVersion(System::getProperty);
     }
 
-    // Adapted from https://stackoverflow.com/a/49512420.
-    static int parseFeatureVersion(String version) {
-        if (version.startsWith("1.")) {
-            version = version.substring(2);
+    // This overload lets tests verify the property key using an isolated set of properties.
+    static int featureVersion(Function<String, String> getProperty) {
+        String specificationVersion = getProperty.apply(JAVA_SPECIFICATION_VERSION_PROPERTY);
+        if ("1.8".equals(specificationVersion)) {
+            return 8;
         }
-        // Allow these formats:
-        // 1.8.0_72-ea
-        // 9-ea
-        // 9
-        // 9.0.1
-        final int dotPos = version.indexOf('.');
-        final int dashPos = version.indexOf('-');
-        return Integer.parseInt(version.substring(0, dotPos > -1 ? dotPos : dashPos > -1 ? dashPos : version.length()));
+        return Integer.parseInt(specificationVersion);
     }
 }
