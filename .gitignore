@@ -2,4 +2,7 @@ target/
 *.iml
 *.pyc
 .idea/
+!/.idea/
+/.idea/*
+!/.idea/vcs.xml
 /.bsp/
