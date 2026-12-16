@@ -30,6 +30,13 @@ lazy val nailgunServer = project.in(file("nailgun-server"))
     name := "nailgun-server",
     description := "The Nailgun server used by the IntelliJ Scala Plugin's Compile Server " +
       "to handle requests in a long-lived JVM. JetBrains maintains this fork of Marty Lamb's Nailgun.",
+    // Each JAR can be downloaded on its own, so include the license required by Apache 2.0 §4(a).
+    Compile / packageBin / mappings +=
+      ((LocalRootProject / baseDirectory).value / "LICENSE.txt") -> "META-INF/LICENSE.txt",
+    Compile / packageSrc / mappings +=
+      ((LocalRootProject / baseDirectory).value / "LICENSE.txt") -> "META-INF/LICENSE.txt",
+    Compile / packageDoc / mappings +=
+      ((LocalRootProject / baseDirectory).value / "LICENSE.txt") -> "META-INF/LICENSE.txt",
     javacOptions ++= Seq("--release", "8"),
     libraryDependencies ++= Seq(
       "net.java.dev.jna" % "jna" % "5.12.1" % Provided,
