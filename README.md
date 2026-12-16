@@ -6,6 +6,7 @@ JetBrains maintains this Nailgun server fork for the Compile Server in the
 
 New server releases use the Maven coordinate `org.jetbrains.scala:nailgun-server`.
 The previous coordinate was `org.jetbrains:nailgun-server-for-scala-plugin`.
+See the [release guide](RELEASE.md) for build and publishing steps.
 
 ---
 
