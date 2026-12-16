@@ -29,6 +29,7 @@ import java.net.Socket;
 import java.net.UnknownHostException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.OptionalInt;
 import java.util.Set;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -314,7 +315,8 @@ public class NGServer implements Runnable {
 
   /** Listens for new connections and launches NGSession threads to process them. */
   public void run() {
-    if (isSecurityManagerSupported()) {
+    boolean securityManagerSupported = isSecurityManagerSupported();
+    if (securityManagerSupported) {
       originalSecurityManager = System.getSecurityManager();
       System.setSecurityManager(new NGSecurityManager(originalSecurityManager));
     }
@@ -427,7 +429,7 @@ public class NGServer implements Runnable {
     System.setOut(out);
     System.setErr(err);
 
-    if (isSecurityManagerSupported()) {
+    if (securityManagerSupported) {
       System.setSecurityManager(originalSecurityManager);
       originalSecurityManager = null;
     }
@@ -555,6 +557,7 @@ public class NGServer implements Runnable {
 
   private static boolean isSecurityManagerSupported() {
     // Security manager was deprecated for removal in Java 17.
-    return JavaVersionUtil.featureVersion() <= 16;
+    OptionalInt featureVersion = JavaVersionUtil.featureVersion();
+    return featureVersion.isPresent() && featureVersion.getAsInt() <= 16;
   }
 }
