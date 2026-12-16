@@ -1,16 +1,7 @@
-import xerial.sbt.Sonatype.GitHubHosting
-
-ThisBuild / organization := "org.jetbrains"
+ThisBuild / organization := "org.jetbrains.scala"
 
 ThisBuild / description :=
-  """Nailgun is a client, protocol and server for running Java programs
-    |from the command line without incurring the JVM startup overhead.
-    |Programs run in the server (which is implemented in Java), and are
-    |triggered by the client (C and Python clients available), which
-    |handles all I/O.
-    |
-    |This project contains the server and examples.
-    |""".stripMargin.trim
+  "JetBrains' Nailgun server fork for the Compile Server in the IntelliJ Scala Plugin."
 
 ThisBuild / homepage := Some(url("https://github.com/JetBrains/nailgun"))
 
@@ -33,15 +24,13 @@ ThisBuild / scmInfo := Some(
   )
 )
 
-ThisBuild / sonatypeProjectHosting := Some(GitHubHosting("JetBrains", "nailgun", "scala-developers@jetbrains.com"))
-
 lazy val nailgun = project.in(file("."))
   .settings(publish / skip := true)
-  .aggregate(`nailgun-server-for-scala-plugin`)
+  .aggregate(nailgunServer)
 
-lazy val `nailgun-server-for-scala-plugin` = project.in(file("nailgun-server"))
+lazy val nailgunServer = project.in(file("nailgun-server"))
   .settings(
-    name := "nailgun-server-for-scala-plugin",
+    name := "nailgun-server",
     javacOptions ++= Seq("--release", "8"),
     libraryDependencies ++= Seq(
       "net.java.dev.jna" % "jna" % "5.12.1" % Provided,

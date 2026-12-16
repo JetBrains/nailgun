@@ -1,15 +1,18 @@
 nailgun
 =======
 
-This repository is a fork of the original Nailgun project, used as a dependency for the Compile Server subsystem in
-the [IntelliJ Scala Plugin](https://github.com/JetBrains/intellij-scala). It features code changes that are uniquely
-tailored to the needs of the Scala plugin.
+JetBrains maintains this Nailgun server fork for the Compile Server in the
+[IntelliJ Scala Plugin](https://github.com/JetBrains/intellij-scala).
+
+New server releases use the Maven coordinate `org.jetbrains.scala:nailgun-server`.
+The previous coordinate was `org.jetbrains:nailgun-server-for-scala-plugin`.
 
 ---
 
 **Note:**  Nailgun is based on original code developed by <a href="http://martylamb.com/">Marty Lamb</a>.
-In October, 2017, Marty transferred the repository to Facebook, where it is currently
-maintained by <a href="https://buckbuild.com/">Buck team</a>. Nailgun will remain available under the Apache license, version 2.0.
+In October 2017, Marty transferred the repository to Facebook, where the Buck team maintained it.
+The upstream repository is now archived. Nailgun is available under the Apache License 2.0.
+[Upstream Nailgun](https://github.com/facebookarchive/nailgun)
 
 ---
 
