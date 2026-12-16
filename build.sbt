@@ -1,8 +1,5 @@
 ThisBuild / organization := "org.jetbrains.scala"
 
-ThisBuild / description :=
-  "JetBrains' Nailgun server fork for the Compile Server in the IntelliJ Scala Plugin."
-
 ThisBuild / homepage := Some(url("https://github.com/JetBrains/nailgun"))
 
 ThisBuild / licenses := Seq("Apache-2.0" -> new URL("https://www.apache.org/licenses/LICENSE-2.0"))
@@ -31,6 +28,8 @@ lazy val nailgun = project.in(file("."))
 lazy val nailgunServer = project.in(file("nailgun-server"))
   .settings(
     name := "nailgun-server",
+    description := "The Nailgun server used by the IntelliJ Scala Plugin's Compile Server " +
+      "to handle requests in a long-lived JVM. JetBrains maintains this fork of Marty Lamb's Nailgun.",
     javacOptions ++= Seq("--release", "8"),
     libraryDependencies ++= Seq(
       "net.java.dev.jna" % "jna" % "5.12.1" % Provided,

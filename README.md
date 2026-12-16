@@ -14,6 +14,9 @@ In October 2017, Marty transferred the repository to Facebook, where the Buck te
 The upstream repository is now archived. Nailgun is available under the Apache License 2.0.
 [Upstream Nailgun](https://github.com/facebookarchive/nailgun)
 
+JetBrains adapted the server for the Scala Plugin in 2022, including removing
+the unused heartbeat mechanism. [2022 fork changes](https://github.com/JetBrains/nailgun/compare/a41d7cc...346aa4b)
+
 ---
 
 Build and Installation
