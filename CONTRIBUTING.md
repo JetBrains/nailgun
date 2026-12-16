@@ -1,5 +1,7 @@
 # Contributing to Nailgun
 
+*This file was modified by JetBrains.*
+
 Open issues and pull requests in the [JetBrains Nailgun repository](https://github.com/JetBrains/nailgun).
 
 ## Repository layout

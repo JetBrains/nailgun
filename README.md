@@ -1,6 +1,8 @@
 nailgun
 =======
 
+*This file was modified by JetBrains.*
+
 JetBrains maintains this Nailgun server fork for the Compile Server in the
 [IntelliJ Scala Plugin](https://github.com/JetBrains/intellij-scala).
 

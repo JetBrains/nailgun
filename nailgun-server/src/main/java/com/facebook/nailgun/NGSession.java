@@ -2,6 +2,8 @@
   Copyright 2004-2012, Martian Software, Inc.
   Copyright 2017-Present Facebook, Inc
 
+  Modified by JetBrains for the IntelliJ Scala Plugin.
+
   Licensed under the Apache License, Version 2.0 (the "License");
   you may not use this file except in compliance with the License.
   You may obtain a copy of the License at

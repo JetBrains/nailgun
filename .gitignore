@@ -1,3 +1,5 @@
+# Modified by JetBrains for the IntelliJ Scala Plugin fork.
+
 target/
 *.iml
 *.pyc
