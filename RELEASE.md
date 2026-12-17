@@ -20,13 +20,10 @@ the files at the repository root. Verify that the server classes target Java 8
 
 ## Publish through TeamCity
 
-Use this sequence after Nailgun's manual Maven publishing job is deployed.
-The existing **Build, Test, Publish** job starts automatically on version tags.
-
-1. Push the tested commit and its approved version tag.
-2. Run the manual Maven publishing job for that tag. TeamCity should test
-   the tagged checkout and verify that the resolved artifact version matches
-   the tag before uploading the signed artifacts to Central Portal.
+1. Push the approved version tag from `main`.
+2. Run **Build & Test** for the tag, then promote the successful run to
+   **Publish to Maven Central**. The publisher verifies the tested revision
+   and the resolved artifact version before uploading signed artifacts.
    [sbt-ci-release](https://github.com/sbt/sbt-ci-release)
 3. Verify that the POM, binary, sources, and Javadoc JARs and their signatures
    are available for that version in [Maven Central](https://repo.maven.apache.org/maven2/).
