@@ -1,4 +1,10 @@
+# Modified by JetBrains for the IntelliJ Scala Plugin fork.
+
 target/
 *.iml
 *.pyc
 .idea/
+!/.idea/
+/.idea/*
+!/.idea/vcs.xml
+/.bsp/

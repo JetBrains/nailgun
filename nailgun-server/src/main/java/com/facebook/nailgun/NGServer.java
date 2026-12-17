@@ -2,6 +2,8 @@
   Copyright 2004-2012, Martian Software, Inc.
   Copyright 2017-Present Facebook, Inc
 
+  Modified by JetBrains for the IntelliJ Scala Plugin.
+
   Licensed under the Apache License, Version 2.0 (the "License");
   you may not use this file except in compliance with the License.
   You may obtain a copy of the License at
@@ -29,6 +31,7 @@ import java.net.Socket;
 import java.net.UnknownHostException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.OptionalInt;
 import java.util.Set;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -314,7 +317,8 @@ public class NGServer implements Runnable {
 
   /** Listens for new connections and launches NGSession threads to process them. */
   public void run() {
-    if (isSecurityManagerSupported()) {
+    boolean securityManagerSupported = isSecurityManagerSupported();
+    if (securityManagerSupported) {
       originalSecurityManager = System.getSecurityManager();
       System.setSecurityManager(new NGSecurityManager(originalSecurityManager));
     }
@@ -371,7 +375,6 @@ public class NGServer implements Runnable {
       running.set(true);
 
       // Only after this point nailgun server is ready to accept connections on all platforms.
-      // test_ng.py on *nix relies on reading this line from stdout to start connecting to server.
       out.println(
           "NGServer "
               + NGConstants.VERSION
@@ -428,7 +431,7 @@ public class NGServer implements Runnable {
     System.setOut(out);
     System.setErr(err);
 
-    if (isSecurityManagerSupported()) {
+    if (securityManagerSupported) {
       System.setSecurityManager(originalSecurityManager);
       originalSecurityManager = null;
     }
@@ -556,6 +559,7 @@ public class NGServer implements Runnable {
 
   private static boolean isSecurityManagerSupported() {
     // Security manager was deprecated for removal in Java 17.
-    return JavaVersionUtil.featureVersion() <= 16;
+    OptionalInt featureVersion = JavaVersionUtil.featureVersion();
+    return featureVersion.isPresent() && featureVersion.getAsInt() <= 16;
   }
 }

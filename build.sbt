@@ -1,16 +1,4 @@
-import xerial.sbt.Sonatype.GitHubHosting
-
-ThisBuild / organization := "org.jetbrains"
-
-ThisBuild / description :=
-  """Nailgun is a client, protocol and server for running Java programs
-    |from the command line without incurring the JVM startup overhead.
-    |Programs run in the server (which is implemented in Java), and are
-    |triggered by the client (C and Python clients available), which
-    |handles all I/O.
-    |
-    |This project contains the server and examples.
-    |""".stripMargin.trim
+ThisBuild / organization := "org.jetbrains.scala"
 
 ThisBuild / homepage := Some(url("https://github.com/JetBrains/nailgun"))
 
@@ -33,15 +21,27 @@ ThisBuild / scmInfo := Some(
   )
 )
 
-ThisBuild / sonatypeProjectHosting := Some(GitHubHosting("JetBrains", "nailgun", "scala-developers@jetbrains.com"))
+lazy val licenseMappings = Def.setting {
+  val repositoryRoot = (LocalRootProject / baseDirectory).value
+  Seq(
+    (repositoryRoot / "LICENSE.txt") -> "META-INF/LICENSE.txt",
+    (repositoryRoot / "THIRD-PARTY-NOTICES.txt") -> "META-INF/THIRD-PARTY-NOTICES.txt"
+  )
+}
 
 lazy val nailgun = project.in(file("."))
   .settings(publish / skip := true)
-  .aggregate(`nailgun-server-for-scala-plugin`)
+  .aggregate(nailgunServer)
 
-lazy val `nailgun-server-for-scala-plugin` = project.in(file("nailgun-server"))
+lazy val nailgunServer = project.in(file("nailgun-server"))
   .settings(
-    name := "nailgun-server-for-scala-plugin",
+    name := "nailgun-server",
+    description := "The Nailgun server used by the IntelliJ Scala Plugin's Compile Server " +
+      "to handle requests in a long-lived JVM. JetBrains maintains this fork of Marty Lamb's Nailgun.",
+    // Each JAR can be downloaded on its own, so include the project license and the Ant notice.
+    Compile / packageBin / mappings ++= licenseMappings.value,
+    Compile / packageSrc / mappings ++= licenseMappings.value,
+    Compile / packageDoc / mappings ++= licenseMappings.value,
     javacOptions ++= Seq("--release", "8"),
     libraryDependencies ++= Seq(
       "net.java.dev.jna" % "jna" % "5.12.1" % Provided,

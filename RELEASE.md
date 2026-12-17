@@ -1,72 +1,31 @@
-Nailgun Maven Central deployment process
-=======
+# Releasing Nailgun
 
-- Create Sonatype Jira account
+New server releases use `org.jetbrains.scala:nailgun-server` on Maven Central.
+sbt derives the release version from a Git tag such as `vX.Y.Z` or `vX.Y.Z-RC1`.
 
-https://central.sonatype.org/pages/ossrh-guide.html
+## Validate the release commit
 
-- Install gpg
+Run the tests and build the server artifacts with JDK 17.
 
-brew install gpg
+```sh
+sbt test
+sbt 'project nailgunServer' package packageSrc packageDoc makePom
+```
 
-- Generate gpg key
+Check the generated POM for the expected group and artifact IDs. The binary,
+sources, and Javadoc JARs are in `nailgun-server/target/`. Verify that each JAR
+contains `META-INF/LICENSE.txt` and `META-INF/THIRD-PARTY-NOTICES.txt` matching
+the files at the repository root. Verify that the server classes target Java 8
+(class file major version 52).
 
-gpg --gen-key
-Follow instructions
+## Publish through TeamCity
 
-- Set key expiration to forever
-https://www.g-loaded.eu/2010/11/01/change-expiration-date-gpg-key/
-
-- Upload public key
-gpg --list-keys
-gpg --keyserver pgp.mit.edu --send-keys <key_id>
-
-- Fix gpg terminal, otherwise Maven plugin errors
-
-GPG_TTY=$(tty)
-EXPORT GPG_TTY
-
-- Create private Maven settings by adding the following to ~/.m2/settings.xml
-
-<settings>
-  <servers>
-    <server>
-      <id>sonatype-nexus-staging</id>
-      <username>sonatype_username</username>
-      <password>sonatype_password</password>
-    </server>
-    <server>
-      <id>sonatype-nexus-snapshots</id>
-      <username>sonatype_username</username>
-      <password>sonatype_password</password>
-    </server>
-  </servers>
-  <profiles>
-    <profile>
-      <id>release-sign-artifacts</id>
-      <activation>
-        <activeByDefault>true</activeByDefault>
-      </activation>
-      <properties>
-        <gpg.executable>gpg</gpg.executable>
-        <gpg.passphrase>gpg_passphrase</gpg.passphrase>
-        <gpg.useagent>true</gpg.useagent>
-      </properties>
-    </profile>
-  </profiles>
-  <activeProfiles>
-    <activeProfile>release-sign-artifacts</activeProfile>
-  </activeProfiles>
-</settings>
-
-- Modify all pom.xml files to exclude `-SNAPSHOT` from version
-
-- Run deploy with Maven
-
-mvn clean deploy -Prelease-sign-artifacts
-
-- Promote release to production
-
-Login to https://oss.sonatype.org, navigate to 'Staging Repository', find the newly created
-repository and press 'Close', wait for operation to complete, then press 'Release'.
-It will promote repository from staging to Central.
+1. Push the approved version tag from `main`.
+2. Run **Build & Test** for the tag, then promote the successful run to
+   **Publish to Maven Central**. The publisher verifies the tested revision
+   and the resolved artifact version before uploading signed artifacts.
+   [sbt-ci-release](https://github.com/sbt/sbt-ci-release)
+3. Verify that the POM, binary, sources, and Javadoc JARs and their signatures
+   are available for that version in [Maven Central](https://repo.maven.apache.org/maven2/).
+4. After the first release at the new coordinate, update `project/dependencies.scala`
+   in the Scala Plugin to use the new coordinate and version. [IntelliJ Scala Plugin](https://github.com/JetBrains/intellij-scala)

@@ -1,48 +1,56 @@
 nailgun
 =======
 
-This repository is a fork of the original Nailgun project, used as a dependency for the Compile Server subsystem in
-the [IntelliJ Scala Plugin](https://github.com/JetBrains/intellij-scala). It features code changes that are uniquely
-tailored to the needs of the Scala plugin.
+*This file was modified by JetBrains.*
+
+JetBrains maintains this Nailgun server fork for the Compile Server in the
+[IntelliJ Scala Plugin](https://github.com/JetBrains/intellij-scala).
+
+New server releases use the Maven coordinate `org.jetbrains.scala:nailgun-server`.
+The previous coordinate was `org.jetbrains:nailgun-server-for-scala-plugin`.
+See the [release guide](RELEASE.md) for build and publishing steps.
 
 ---
 
 **Note:**  Nailgun is based on original code developed by <a href="http://martylamb.com/">Marty Lamb</a>.
-In October, 2017, Marty transferred the repository to Facebook, where it is currently
-maintained by <a href="https://buckbuild.com/">Buck team</a>. Nailgun will remain available under the Apache license, version 2.0.
+In October 2017, Marty transferred the repository to Facebook, where the Buck team maintained it.
+The upstream repository is now archived. Nailgun is available under the Apache License 2.0.
+[Upstream Nailgun](https://github.com/facebookarchive/nailgun)
+
+JetBrains adapted the server for the Scala Plugin in 2022, including removing
+the unused heartbeat mechanism. [2022 fork changes](https://github.com/JetBrains/nailgun/compare/a41d7cc...346aa4b)
 
 ---
 
-Build and Installation
-----------------------
+Build and test
+--------------
 
-Nailgun is a client, protocol, and server for running Java programs from
-the command line without incurring the JVM startup overhead.
+### Java server
 
-Programs run in the server (which is implemented in Java), and are 
-triggered by the client (written in C), which handles all I/O.
+Use JDK 17 and sbt. Run both commands from the repository root.
 
-The server and examples are built using maven.  From the project directory,
-"mvn clean install" will do it.
+```sh
+sbt test
+sbt package
+```
 
-The client is built using make.  From the project directory, 
-"make && sudo make install" will do it.  To create the windows client
-you will additionally need to "make ng.exe".
+The server JAR is written to `nailgun-server/target/` and targets Java 8.
+See [Contributing](CONTRIBUTING.md) for the development workflow.
 
-This repository contains implementations of a nailgun client in Python and in C.
+### Clients
+
+Run `make` to build the C client at `nailgun-client/target/ng`. Run
+`sudo make install` to install it in `/usr/local/bin`. To cross-compile the
+Windows client, run `make ng.exe` with the MinGW compiler configured in the
+[Makefile](Makefile).
+
+The repository also contains a [Python client](nailgun-client/py/).
 
 For additional client implementations in other languages, see:
 
 - [snailgun](https://github.com/jvican/snailgun), a client implementation written in Scala that compiles to native.
 - [railgun](https://github.com/timuralp/railgun), a client implementation written in Ruby.
 
-For more information, see [the nailgun website](https://github.com/facebook/nailgun).
-
 License
 -------
-Apache License 2.0
-
-Legal
------
-- [Privacy](https://opensource.facebook.com/legal/privacy)
-- [Terms](https://opensource.facebook.com/legal/terms)
+Apache License 2.0. See the [third-party notices](THIRD-PARTY-NOTICES.txt) for the Ant-derived code.
